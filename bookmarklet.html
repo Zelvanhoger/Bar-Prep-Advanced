@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Operation Bar — Bookmarklet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { padding: 56px 32px; cursor: auto; }
+  .install-wrap { max-width: 720px; margin: 0 auto; }
+  .install-header { margin-bottom: 40px; }
+  .install-title { font-family: var(--f-display); font-size: 48px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; color: var(--c-ink); margin-bottom: 16px; }
+  .install-lede { font-family: var(--f-display); font-size: 18px; font-style: italic; font-weight: 300; color: var(--c-ink-mute); line-height: 1.5; }
+  .install-card { background: var(--c-surface-2); border: 1px solid var(--c-line); border-radius: var(--r-lg); padding: 32px; margin-bottom: 24px; }
+  .install-card h2 { font-family: var(--f-display); font-size: 24px; font-weight: 500; color: var(--c-ink); margin-bottom: 16px; letter-spacing: -0.01em; }
+  .install-card p { font-size: 14px; line-height: 1.6; color: var(--c-ink-soft); margin-bottom: 12px; }
+  .install-card ol { padding-left: 24px; margin: 16px 0; }
+  .install-card li { font-size: 14px; line-height: 1.7; color: var(--c-ink-soft); margin-bottom: 6px; }
+  .install-card strong { color: var(--c-ink); font-weight: 600; }
+  .bookmarklet-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--c-accent);
+    color: var(--c-surface) !important;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: grab;
+    transition: all 0.2s;
+    border: 2px dashed transparent;
+  }
+  .bookmarklet-btn:hover { background: var(--c-ink); border-color: var(--c-accent); }
+  .bookmarklet-btn::before { content: "🔖 "; }
+  .install-drag-hint { font-family: var(--f-mono); font-size: 11px; color: var(--c-ink-mute); margin-top: 16px; text-transform: uppercase; letter-spacing: 0.12em; }
+  code { font-family: var(--f-mono); font-size: 12px; background: var(--c-bg); padding: 2px 6px; border-radius: 4px; color: var(--c-accent); }
+  .back-link { display: inline-block; margin-bottom: 24px; font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--c-ink-mute); text-decoration: none; }
+  .back-link:hover { color: var(--c-accent); }
+  .ios-note { background: var(--c-accent-pale); border-left: 3px solid var(--c-accent); padding: 14px 18px; border-radius: var(--r-sm); margin-top: 16px; font-size: 13px; line-height: 1.55; color: var(--c-ink); }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-noise"></div>
+<div class="install-wrap">
+  <a href="./" class="back-link">← Retour au site</a>
+  <div class="install-header">
+    <div style="font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--c-accent); margin-bottom: 16px">Install</div>
+    <h1 class="install-title">Bookmarklet Barbri</h1>
+    <p class="install-lede">Logger une session MBE en deux clics, sans quitter Barbri.</p>
+  </div>
+
+  <div class="install-card">
+    <h2>1. Installer le bookmarklet</h2>
+    <p>Glisse le bouton suivant dans ta <strong>barre de favoris</strong> (la rangée juste sous la barre d'adresse de ton navigateur).</p>
+    <p style="margin: 24px 0">
+      <a class="bookmarklet-btn" id="bookmarklet-link" href="#">Logger MBE — Operation Bar</a>
+    </p>
+    <p class="install-drag-hint">↑ Drag &amp; drop ce bouton vers ta barre de favoris</p>
+  </div>
+
+  <div class="install-card">
+    <h2>2. L'utiliser</h2>
+    <ol>
+      <li>Fais ta session de questions MBE sur <strong>Barbri Learn</strong> comme d'habitude.</li>
+      <li>Note (mentalement ou sur un papier) le nombre de bonnes réponses.</li>
+      <li>Clique sur le bookmarklet <code>Logger MBE</code> dans ta barre de favoris.</li>
+      <li>Une modale s'ouvre directement sur la page Barbri : remplis Questions, Correctes, matière.</li>
+      <li>Clique <strong>Enregistrer</strong> → un nouvel onglet s'ouvre sur ton site avec la session ajoutée.</li>
+    </ol>
+    <p style="margin-top: 16px"><strong>Total :</strong> 5 secondes pour logger une session de 25 questions. Pas besoin de basculer entre Barbri et le site, pas besoin de ressaisir la date (auto = aujourd'hui).</p>
+  </div>
+
+  <div class="install-card">
+    <h2>3. Sur iPhone / iPad</h2>
+    <p>Les bookmarklets ne marchent pas en Safari iOS. À la place :</p>
+    <ol>
+      <li>Ouvre ce site dans Safari.</li>
+      <li>Tape le bouton de partage (carré + flèche vers le haut).</li>
+      <li>Choisis <strong>« Sur l'écran d'accueil »</strong>.</li>
+      <li>L'app s'installe avec son icône bordeaux. Tu l'ouvres comme une vraie app.</li>
+      <li>Logge directement depuis la section MBE Tracker du site.</li>
+    </ol>
+    <div class="ios-note">
+      <strong>Astuce Mac :</strong> sur Safari macOS Sonoma+, tu peux aussi ajouter le site au Dock via <em>Fichier → Ajouter au Dock</em>. Il devient une vraie app Mac avec son icône.
+    </div>
+  </div>
+
+  <div class="install-card">
+    <h2>4. Si ça ne marche pas</h2>
+    <ol>
+      <li><strong>Pas de barre de favoris ?</strong> Active-la : <code>Cmd+Shift+B</code> sur Mac, <code>Ctrl+Shift+B</code> sur Windows.</li>
+      <li><strong>Le bookmarklet n'apparaît pas en glissant ?</strong> Clique <a href="#" id="copy-url-trigger" style="color: var(--c-accent); text-decoration: underline">ici pour copier l'URL</a>, puis : clique droit sur la barre → « Ajouter une page » → Nom : « Logger MBE » → URL : colle.</li>
+      <li><strong>Une alerte sur les <code>javascript:</code> URLs ?</strong> C'est normal, c'est la sécurité de ton navigateur. Confirme — le code est lisible et ne fait rien de suspect.</li>
+    </ol>
+  </div>
+
+  <div class="install-card">
+    <h2>5. Privacy &amp; sécurité</h2>
+    <p>Le bookmarklet est <strong>100 % côté client</strong>. Il ne fait rien en arrière-plan :</p>
+    <ol>
+      <li>Il affiche une modale sur la page Barbri où tu te trouves.</li>
+      <li>Il lit uniquement ce que <strong>tu tapes</strong> dans le formulaire.</li>
+      <li>Il ouvre un nouvel onglet vers ton site avec les données en paramètres URL.</li>
+    </ol>
+    <p><strong>Aucune donnée Barbri n'est lue, scrapée, ou exfiltrée.</strong> Pas de tracking, pas d'analytics, pas de réseau hors le clic final qui t'amène sur ton propre site.</p>
+    <p>Code source visible dans <code>bookmarklet-source.js</code>.</p>
+  </div>
+</div>
+
+<script>
+(async function() {
+  // Build dynamic bookmarklet URL based on current site location
+  const siteUrl = location.origin + location.pathname.replace(/bookmarklet\.html.*$/, '');
+  
+  try {
+    const res = await fetch('bookmarklet-source.js');
+    let src = await res.text();
+    
+    // Inject the actual site URL
+    src = src.replace(
+      /window\.__OPERATION_BAR_URL__ \|\| ['"][^'"]*['"]/,
+      'window.__OPERATION_BAR_URL__ || ' + JSON.stringify(siteUrl)
+    );
+    
+    // Strip single-line comments and excess whitespace lines
+    const minified = src
+      .split('\n')
+      .filter(l => !l.trim().startsWith('//'))
+      .join('\n');
+    
+    const bookmarkletUrl = 'javascript:' + encodeURIComponent(minified);
+    document.getElementById('bookmarklet-link').href = bookmarkletUrl;
+    
+    document.getElementById('copy-url-trigger').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(bookmarkletUrl).then(() => {
+          e.target.textContent = '✓ URL copiée dans le presse-papier';
+          setTimeout(() => { e.target.textContent = 'ici pour copier l\'URL'; }, 2500);
+        }).catch(() => {
+          prompt('Copie cette URL :', bookmarkletUrl);
+        });
+      } else {
+        prompt('Copie cette URL :', bookmarkletUrl);
+      }
+    });
+  } catch (err) {
+    document.getElementById('bookmarklet-link').textContent = 'Erreur de chargement';
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>

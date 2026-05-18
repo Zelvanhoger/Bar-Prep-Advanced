@@ -1,0 +1,52 @@
+{
+  "name": "Operation Bar — DC July 2026",
+  "short_name": "Operation Bar",
+  "description": "Plateforme personnelle de préparation au DC Bar Exam — juillet 2026",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4EFE6",
+  "theme_color": "#7C1F2C",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Aujourd'hui",
+      "short_name": "Aujourd'hui",
+      "description": "Voir la tâche du jour",
+      "url": "./#today"
+    },
+    {
+      "name": "MBE Tracker",
+      "short_name": "MBE",
+      "description": "Enregistrer une session MBE",
+      "url": "./#mbe"
+    },
+    {
+      "name": "Flashcards",
+      "short_name": "Flashcards",
+      "description": "Réviser les flashcards",
+      "url": "./#flashcards"
+    }
+  ],
+  "lang": "fr",
+  "categories": ["education", "productivity"]
+}
